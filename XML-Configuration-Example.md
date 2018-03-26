@@ -50,7 +50,7 @@
 				<options>
 					<jmsMessageType>text</jmsMessageType>
 				</options>
-				<connection_id>local.mgmt</connection_id>
+				<service_id>local.mgmt</service_id>
 			</to>
 			<error>
 				<uri>file://C:/Test2</uri>
@@ -82,14 +82,14 @@
 				<options>
 					<dataSource>test.db</dataSource>					
 				</options>
-				<connection_id>test.db</connection_id>
+				<service_id>test.db</service_id>
 				<header_id>mapper</header_id>
 			</to>	
 		</flow>
 					
 	</flows>
 	
-	<!-- connections with for example MQ or Databases -->
+	<!-- services with for example connections with a MQ or a database -->
 	<services>
 		<service>
 			<id>local.mgmt</id>
