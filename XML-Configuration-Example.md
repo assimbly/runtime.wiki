@@ -55,7 +55,7 @@
 					<options>
 						<jmsMessageType>text</jmsMessageType>
 					</options>
-					<service_id>local.mgmt</service_id>
+					<service_id>1</service_id>
 				</to>
 				<error>
 					<uri>file://C:/Test2</uri>
@@ -89,8 +89,8 @@
 					<options>
 						<dataSource>test.db</dataSource>					
 					</options>
-					<service_id>test.db</service_id>
-					<header_id>mapper</header_id>
+					<service_id>2</service_id>
+					<header_id>45</header_id>
 				</to>	
 			</flow>
 						
@@ -99,14 +99,16 @@
 		<!-- services with for example connections with a MQ or a database -->
 		<services>
 			<service>
-				<id>local.mgmt</id>
+				<id>1</id>
+                                <name>local.mgmt</name>
 				<username>Administrator</username>
 				<password>Administrator</password>
 				<url>tcp://localhost:2506</url>
 			</service>
 			
 			<service>
-				<id>test.db</id>
+                                <id>2</id>
+				<name>test.db</name>
 				<username>username</username>
 				<password>example</password>
 				<url>jdbc:mysql://localhost/dbname</url>
@@ -117,7 +119,8 @@
 		<!-- headers -->
 		<headers>
 			<header>
-				<id>mapper</id>
+                                <id>45</id>
+				<name>mapper</name>
 				<x type="constant">y</x>
 				<message type="xpath">/root/message/text()</message>
 				<date type="xpath">/root/date/text()</date>
