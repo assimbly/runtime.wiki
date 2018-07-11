@@ -72,7 +72,7 @@
 				<to>
 					<uri>sftp://username@server/directory</uri>
 					<options>
-						<password>S0n1c2015!</password>
+						<password>secret</password>
 					</options>
 				</to>	
 			</flow>
