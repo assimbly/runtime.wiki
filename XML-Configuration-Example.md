@@ -1,134 +1,107 @@
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <connectors>
-	<connector>
-		<id>example</id>
-		<flows>
-
-			<!-- FILE Producer Examples -->
-
-			<!-- example file to wastebin -->
-			<flow>
-				<id>1</id>
-							<name>exampe.filetowastebin</name>
-				<from>
-					<uri>file://C:/Test1</uri>
-				</from>
-				<to>
-					<uri>wastebin</uri>
-				</to>	
-			</flow>
-			
-			<!-- example file to file --> 		
-			<flow>
-				<id>2</id>
-							<name>example.filetofile</name>			
-							<from>
-					<uri>file://C:/Test1</uri>
-				</from>
-				<to>
-					<uri>file://C:/Test2</uri>
-				</to>
-			</flow>
-
-			<!-- example file to streamm (prints message) --> 		
-			<flow>
-				<id>3</id>
-							<name>example.filetofile</name>			
-							<from>
-					<uri>file://C:/Test1</uri>
-				</from>
-				<to>
-					<uri>stream:out</uri>
-				</to>
-			</flow>
-
-			<!-- example file to sonicmq --> 		
-			<flow>
-				<id>4</id>
-							<name>example.filetosonicmq</name>
-				<from>
-					<uri>file://C:/Test1</uri>
-				</from>
-				<to>
-					<uri>sonicmq:Sample.Q1</uri>
-					<options>
-						<jmsMessageType>text</jmsMessageType>
-					</options>
-					<service_id>1</service_id>
-				</to>
-				<error>
-					<uri>file://C:/Test2</uri>
-				</error>
-			</flow>
-
-			<!-- example file to sftp  -->
-			<flow>
-				<id>5</id>
-							<name>example.filetosftp</name>
-				<from>
-					<uri>file://C:/Test1</uri>
-				</from>			
-				<to>
-					<uri>sftp://username@server/directory</uri>
-					<options>
-						<password>secret</password>
-					</options>
-				</to>	
-			</flow>
-
-			<!-- example file to sql  -->
-			<flow>
-				<id>6</id>
-							<name>example.filetosql</name>
-				<from>
-					<uri>file://C:/Test1</uri>
-				</from>			
-				<to>
-					<uri>sql:insert into history (MESSAGE,`DATE`,MESSAGE_ID,TYPE) values (:#message,:#date,:#message_id,:#type)</uri>
-					<options>
-						<dataSource>test.db</dataSource>					
-					</options>
-					<service_id>2</service_id>
-					<header_id>45</header_id>
-				</to>	
-			</flow>
-						
-		</flows>
-		
-		<!-- services with for example connections with a MQ or a database -->
-		<services>
-			<service>
-				<id>1</id>
-                                <name>local.mgmt</name>
-				<username>Administrator</username>
-				<password>Administrator</password>
-				<url>tcp://localhost:2506</url>
-			</service>
-			
-			<service>
-                                <id>2</id>
-				<name>test.db</name>
-				<username>username</username>
-				<password>example</password>
-				<url>jdbc:mysql://localhost/dbname</url>
-				<driver>com.mysql.jdbc.Driver</driver>
-			</service>		
-		</services>
-		
-		<!-- headers -->
-		<headers>
-			<header>
-                                <id>45</id>
-				<name>mapper</name>
-				<x type="constant">y</x>
-				<message type="xpath">/root/message/text()</message>
-				<date type="xpath">/root/date/text()</date>
-				<message_id type="xpath">/root/message_id/text()</message_id>
-				<type type="xpath">/root/type/text()</type>
-			</header>
-		</headers>
-			
-	</connector>
+   <connector>
+      <id>1</id>
+      <name>default</name>
+      <type>ADAPTER</type>
+      <environmentName>Dev1</environmentName>
+      <stage>DEVELOPMENT</stage>
+      <defaultFromEndpointType>FILE</defaultFromEndpointType>
+      <defaultToEndpointType>FILE</defaultToEndpointType>
+      <defaultErrorEndpointType>FILE</defaultErrorEndpointType>
+      <offloading/>
+      <flows>
+         <flow>
+            <id>1</id>
+            <name>FILE2HTTPS</name>
+            <autostart>false</autostart>
+            <offloading>false</offloading>
+            <maximumRedeliveries>0</maximumRedeliveries>
+            <redeliveryDelay>3000</redeliveryDelay>
+            <logLevel>OFF</logLevel>
+            <from>
+               <id>1</id>
+               <uri>file://C:\test11</uri>
+            </from>
+            <to>
+               <id>1</id>
+               <uri>https:httpbin.org/post</uri>
+               <header_id>1</header_id>
+            </to>
+            <error>
+               <id>1</id>
+               <uri>file://C:\test3</uri>
+            </error>
+         </flow>
+         <flow>
+            <id>2</id>
+            <name>FILE2FILE</name>
+            <autostart>false</autostart>
+            <offloading>false</offloading>
+            <maximumRedeliveries>0</maximumRedeliveries>
+            <redeliveryDelay>3000</redeliveryDelay>
+            <logLevel>OFF</logLevel>
+            <from>
+               <id>2</id>
+               <uri>file://C:\test1</uri>
+            </from>
+            <to>
+               <id>2</id>
+               <uri>file://C:\test2</uri>
+               <options>
+                  <directoryMustExist>true</directoryMustExist>
+               </options>
+            </to>
+            <error>
+               <id>2</id>
+               <uri>file://C:\test3</uri>
+            </error>
+         </flow>
+         <flow>
+            <id>3</id>
+            <name>File2Queue</name>
+            <autostart>false</autostart>
+            <offloading>false</offloading>
+            <maximumRedeliveries>0</maximumRedeliveries>
+            <redeliveryDelay>3000</redeliveryDelay>
+            <logLevel>OFF</logLevel>
+            <from>
+               <id>3</id>
+               <uri>file://C:\test1</uri>
+            </from>
+            <to>
+               <id>3</id>
+               <uri>activemq:somequeue</uri>
+               <service_id>1</service_id>
+            </to>
+            <error>
+               <id>3</id>
+               <uri>file://C:\test3</uri>
+            </error>
+         </flow>
+      </flows>
+      <services>
+         <service>
+            <id>1</id>
+            <name>local</name>
+            <type>ActiveMQ Connection</type>
+            <keys>
+               <url>tcp://localhost:61616</url>
+            </keys>
+         </service>
+      </services>
+      <headers>
+         <header>
+            <id>1</id>
+            <name>myHeader</name>
+            <keys>
+               <Content-Type type="constant">text/xml</Content-Type>
+               <Timestamp type="simple">${date:now:yyyyMMdd}</Timestamp>
+            </keys>
+         </header>
+      </headers>
+      <environmentVariables/>
+   </connector>
 </connectors>
 ```
