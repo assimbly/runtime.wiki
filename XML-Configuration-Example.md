@@ -1,7 +1,7 @@
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<connectors>
-   <connector>
+<integrations>
+   <integration>
       <id>1</id>
       <name>default</name>
       <type>ADAPTER</type>
@@ -102,6 +102,6 @@
          </header>
       </headers>
       <environmentVariables/>
-   </connector>
-</connectors>
+   </integration>
+</integrations>
 ```
