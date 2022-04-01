@@ -10,75 +10,95 @@
       <defaultFromEndpointType>FILE</defaultFromEndpointType>
       <defaultToEndpointType>FILE</defaultToEndpointType>
       <defaultErrorEndpointType>FILE</defaultErrorEndpointType>
-      <offloading/>
       <flows>
          <flow>
             <id>1</id>
             <name>FILE2HTTPS</name>
             <autostart>false</autostart>
-            <offloading>false</offloading>
             <maximumRedeliveries>0</maximumRedeliveries>
             <redeliveryDelay>3000</redeliveryDelay>
             <logLevel>OFF</logLevel>
-            <from>
-               <id>1</id>
-               <uri>file://C:\test11</uri>
-            </from>
-            <to>
-               <id>1</id>
-               <uri>https:httpbin.org/post</uri>
-               <header_id>1</header_id>
-            </to>
-            <error>
-               <id>1</id>
-               <uri>file://C:\test3</uri>
-            </error>
+            <components>
+               <component>file</component>
+            </components>
+            <endpoints>
+               <endpoint>
+                  <id>1</id>
+                  <type>from</type>
+                  <uri>file://C:\test1</uri>
+               </endpoint>
+               <endpoint>
+                  <id>2</id>
+                  <type>to</type>
+                  <uri>file://C:\test2</uri>
+               </endpoint>
+               <endpoint>
+                  <id>3</id>
+                  <type>error</type>
+                  <uri>file://C:\test3</uri>
+               </endpoint>
+            </endpoints>
          </flow>
          <flow>
             <id>2</id>
             <name>FILE2FILE</name>
             <autostart>false</autostart>
-            <offloading>false</offloading>
             <maximumRedeliveries>0</maximumRedeliveries>
             <redeliveryDelay>3000</redeliveryDelay>
             <logLevel>OFF</logLevel>
-            <from>
-               <id>2</id>
-               <uri>file://C:\test1</uri>
-            </from>
-            <to>
-               <id>2</id>
-               <uri>file://C:\test2</uri>
-               <options>
-                  <directoryMustExist>true</directoryMustExist>
-               </options>
-            </to>
-            <error>
-               <id>2</id>
-               <uri>file://C:\test3</uri>
-            </error>
+            <components>
+               <component>file</component>
+            </components>
+            <endpoints>
+               <endpoint>
+                  <id>4</id>
+                  <type>from</type>
+                 <options>
+                    <directoryMustExist>true</directoryMustExist>
+                 </options>
+               </endpoint>
+               <endpoint>
+                  <id>5</id>
+                  <type>to</type>
+                  <uri>file://C:\test2</uri>
+               </endpoint>
+               <endpoint>
+                  <id>6</id>
+                  <type>error</type>
+                  <uri>file://C:\test3</uri>
+               </endpoint>
+            </endpoints>
          </flow>
          <flow>
             <id>3</id>
             <name>File2Queue</name>
             <autostart>false</autostart>
-            <offloading>false</offloading>
             <maximumRedeliveries>0</maximumRedeliveries>
             <redeliveryDelay>3000</redeliveryDelay>
             <logLevel>OFF</logLevel>
-            <from>
-               <id>3</id>
-               <uri>file://C:\test1</uri>
-            </from>
-            <to>
-               <id>3</id>
-               <uri>activemq:somequeue</uri>
-               <service_id>1</service_id>
-            </to>
-            <error>
-               <id>3</id>
-               <uri>file://C:\test3</uri>
-            </error>
+            <components>
+               <component>file</component>
+            </components>
+            <endpoints>
+               <endpoint>
+                  <id>4</id>
+                  <type>from</type>
+                 <options>
+                    <directoryMustExist>true</directoryMustExist>
+                 </options>
+               </endpoint>
+               <endpoint>
+                  <id>5</id>
+                  <type>to</type>
+                  <uri>activemq:somequeue</uri>
+                  <service_id>1</service_id>
+               </endpoint>
+               <endpoint>
+                  <id>6</id>
+                  <type>error</type>
+                  <uri>file://C:\test3</uri>
+               </endpoint>
+            </endpoints>
          </flow>
       </flows>
       <services>
