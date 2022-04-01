@@ -4,12 +4,12 @@
    <integration>
       <id>1</id>
       <name>default</name>
-      <type>ADAPTER</type>
+      <type>connector</type>
       <environmentName>Dev1</environmentName>
       <stage>DEVELOPMENT</stage>
-      <defaultFromEndpointType>FILE</defaultFromEndpointType>
-      <defaultToEndpointType>FILE</defaultToEndpointType>
-      <defaultErrorEndpointType>FILE</defaultErrorEndpointType>
+      <defaultFromEndpointType>file</defaultFromEndpointType>
+      <defaultToEndpointType>file</defaultToEndpointType>
+      <defaultErrorEndpointType>file</defaultErrorEndpointType>
       <flows>
          <flow>
             <id>1</id>
